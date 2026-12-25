@@ -1,6 +1,7 @@
 package com.jovana.campbook.entity;
 
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 
 @Entity
