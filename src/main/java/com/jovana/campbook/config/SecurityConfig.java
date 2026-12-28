@@ -1,7 +1,6 @@
 package com.jovana.campbook.config;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -66,6 +65,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/campsites/**").hasRole("ADMIN")
                         .requestMatchers("/api/guests/**").hasAnyRole("ADMIN","RECEPTION")
                         .requestMatchers("/api/reservations/**").hasAnyRole("ADMIN","RECEPTION")
+                        .requestMatchers("/api/users/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
 

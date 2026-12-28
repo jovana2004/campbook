@@ -4,7 +4,6 @@ import com.jovana.campbook.entity.*;
 import com.jovana.campbook.exception.InvalidReservationException;
 import com.jovana.campbook.exception.ReservationConflictException;
 import com.jovana.campbook.repository.ReservationRepository;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
