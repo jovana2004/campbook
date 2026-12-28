@@ -5,6 +5,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -59,7 +60,15 @@ public class SecurityConfig {
         http.
                 csrf(csrf->csrf.disable())
                 .sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth-> auth.anyRequest().permitAll())
+                .authorizeHttpRequests(auth-> auth
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/api/campsites/**").permitAll()
+                        .requestMatchers("/api/campsites/**").hasRole("ADMIN")
+                        .requestMatchers("/api/guests/**").hasAnyRole("ADMIN","RECEPTION")
+                        .requestMatchers("/api/reservations/**").hasAnyRole("ADMIN","RECEPTION")
+                        .anyRequest().authenticated()
+                )
+
                 .oauth2ResourceServer(oauth->oauth.jwt(jwt->jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));
         return http.build();
     }
